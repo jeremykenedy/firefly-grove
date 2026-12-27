@@ -55,6 +55,11 @@ public final class SettingsProvider extends ContentProvider {
         cursor.addRow(new Object[] {"motion", "Flight speed", "choice", "natural", "slow|natural|quick|random", true});
         cursor.addRow(new Object[] {"glow_color", "Glow color", "choice", "warm", "warm|lime|aqua|random", true});
         cursor.addRow(new Object[] {"habitat", "Habitat", "choice", "woodland", "woodland|meadow|riverbank|random", true});
+        cursor.addRow(new Object[] {"bloom", "Glow bloom", "choice", "natural", "low|natural|high", false});
+        cursor.addRow(new Object[] {"exposure", "Moonlight exposure", "choice", "natural", "low|natural|high", false});
+        cursor.addRow(new Object[] {"mist", "Moving ground mist", "choice", "soft", "off|soft|dense", false});
+        cursor.addRow(new Object[] {"wings", "Nearby wing detail", "choice", "visible", "visible|hidden", false});
+        cursor.addRow(new Object[] {"frame_rate", "Frame rate", "choice", "30", "24|30|60", false});
         cursor.addRow(new Object[] {"randomize_all", "Randomize all settings each start", "boolean", "false", "true|false", false});
         return cursor;
     }
@@ -66,6 +71,9 @@ public final class SettingsProvider extends ContentProvider {
         cursor.addRow(new Object[] {"motion", preferences.getString("motion", "natural")});
         cursor.addRow(new Object[] {"glow_color", preferences.getString("glow_color", "warm")});
         cursor.addRow(new Object[] {"habitat", preferences.getString("habitat", "woodland")});
+        String[][] extra = {{"bloom", "natural"}, {"exposure", "natural"}, {"mist", "soft"},
+                {"wings", "visible"}, {"frame_rate", "30"}};
+        for (String[] setting : extra) cursor.addRow(new Object[]{setting[0], preferences.getString(setting[0], setting[1])});
         cursor.addRow(new Object[] {"randomize_all", Boolean.toString(preferences.getBoolean("randomize_all", false))});
         return cursor;
     }

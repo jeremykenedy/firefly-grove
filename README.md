@@ -43,13 +43,13 @@ Firefly Grove has no ads, analytics, tracking, telemetry, crash reporting, or ru
 
 ## Features
 
-- Continuously animated fireflies drift through a softly lit night habitat.
-- Choose woodland, meadow, or riverbank backgrounds.
-- Set a few, a handful, many, a ton, or schools of fireflies.
-- Adjust flight speed and amber, lime, or aqua glow.
-- Randomize each setting independently or choose all settings randomly each time the screensaver starts.
-- Android TV, Google TV, and Fire TV DreamService integration with remote-friendly settings and preview.
-- Exported, documented settings provider for host-app discovery.
+| Feature | What it does | Guide |
+| --- | --- | --- |
+| Live flight | Independent insect paths, depth and light pulses across detailed habitats. | [Architecture](docs/ARCHITECTURE.md) |
+| Three habitats | Moonlit woodland, twilight meadow and shaded riverbank. | [Configuration](docs/CONFIGURATION.md) |
+| Lighting and atmosphere | Set bloom, exposure, mist and nearby wing detail. | [Configuration](docs/CONFIGURATION.md) |
+| Motion controls | Choose density, speed, color and frame rate. | [Configuration](docs/CONFIGURATION.md) |
+| TV integration | DreamService, remote settings, preview and exported settings provider. | [Installation](docs/INSTALLATION.md) |
 
 ## Requirements
 
@@ -65,11 +65,11 @@ Open Firefly Grove from the TV launcher to change habitat, firefly density, spee
 
 ## Screenshots
 
-These captures are from Firefly Grove running on an Android TV emulator after the scene appeared.
+Firefly Grove 1.1.0 on a Google TV API 34 emulator. [Compare all three habitats](docs/SCREENSHOTS.md).
 
-<p align="center"><img src="docs/screenshots/firefly-grove-preview.png" alt="Animated amber fireflies over a woodland night habitat" width="800"></p>
+<p align="center"><img src="art/screenshots/firefly-grove-woodland-v1.1.0.png" alt="Animated amber fireflies over a woodland night habitat" width="800"></p>
 
-<p align="center"><img src="docs/screenshots/firefly-grove-settings.png" alt="Firefly Grove settings activity navigable with a TV remote" width="800"></p>
+<p align="center"><img src="art/screenshots/firefly-grove-settings-v1.1.0.png" alt="Firefly Grove settings activity navigable with a TV remote" width="800"></p>
 
 ## Building and testing
 
@@ -77,6 +77,7 @@ Requires JDK 17+, Android SDK platform 36, build-tools 36.0.0, Python 3, and ADB
 
 ## Documentation
 
+- [Screenshot gallery](docs/SCREENSHOTS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Building](docs/BUILDING.md)
 - [CI](docs/CI.md)
@@ -91,6 +92,7 @@ Show some love by starring this repository on GitHub. The link opens the reposit
 
 ## Releases
 
+- [Firefly Grove 1.1.0 release notes](docs/releases/v1.1.0.md)
 - [Firefly Grove 1.0.0 release notes](docs/releases/v1.0.0.md)
 
 ## License

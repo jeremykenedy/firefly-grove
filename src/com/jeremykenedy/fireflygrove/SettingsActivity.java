@@ -51,6 +51,16 @@ public final class SettingsActivity extends Activity {
                 new String[] {"slow", "natural", "quick", "random"}, new String[] {"Slow", "Natural", "Quick", "Random"}, "natural");
         addChoice(content, "Glow color", "glow_color",
                 new String[] {"warm", "lime", "aqua", "random"}, new String[] {"Amber", "Lime", "Aqua", "Random"}, "warm");
+        addChoice(content, "Glow bloom", "bloom", new String[]{"low", "natural", "high"},
+                new String[]{"Subtle", "Natural", "Luminous"}, "natural");
+        addChoice(content, "Moonlight exposure", "exposure", new String[]{"low", "natural", "high"},
+                new String[]{"Dark", "Natural", "Bright"}, "natural");
+        addChoice(content, "Moving ground mist", "mist", new String[]{"off", "soft", "dense"},
+                new String[]{"Off", "Soft", "Dense"}, "soft");
+        addChoice(content, "Nearby wing detail", "wings", new String[]{"visible", "hidden"},
+                new String[]{"Visible", "Hidden"}, "visible");
+        addChoice(content, "Frame rate", "frame_rate", new String[]{"24", "30", "60"},
+                new String[]{"24 fps", "30 fps", "60 fps"}, "30");
         CheckBox randomize = new CheckBox(this);
         randomize.setText("Randomize all settings each time the screensaver starts");
         randomize.setTextSize(18);

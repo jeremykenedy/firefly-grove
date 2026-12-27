@@ -22,6 +22,17 @@ public final class FireflyOptionsTest {
         check(FireflyOptions.habitatFor("meadow") == 1, "meadow habitat");
         check(FireflyOptions.habitatFor("riverbank") == 2, "riverbank habitat");
         check(FireflyOptions.habitatFor("invalid") == 0, "habitat fallback");
+        for (String key : new String[]{"bloom", "exposure"}) {
+            for (String value : new String[]{"low", "natural", "high"}) check(SettingsValues.isSupported(key, value), key);
+            check(!SettingsValues.isSupported(key, "bad"), "invalid " + key);
+        }
+        for (String value : new String[]{"off", "soft", "dense"}) check(SettingsValues.isSupported("mist", value), "mist");
+        check(!SettingsValues.isSupported("mist", "bad"), "invalid mist");
+        check(SettingsValues.isSupported("wings", "visible") && SettingsValues.isSupported("wings", "hidden"), "wings");
+        check(!SettingsValues.isSupported("wings", "bad"), "invalid wings");
+        for (String value : new String[]{"24", "30", "60"}) check(SettingsValues.isSupported("frame_rate", value), "frame rate");
+        check(!SettingsValues.isSupported("frame_rate", "120"), "invalid frame rate");
+        verifyFlight();
         FireflyOptions selected = FireflyOptions.resolve("few", "quick", "aqua", "meadow", false, new Random(1));
         check(selected.count == 12 && selected.speed == 1.55f && selected.glowColor == 0xff75e8d4
                 && selected.habitat == 1, "explicit settings");
@@ -66,6 +77,27 @@ public final class FireflyOptionsTest {
                 new Random(9));
         check(fallback.count == 12 && fallback.speed == 0.55f && fallback.glowColor == 0xffffd46a
                 && fallback.habitat == 0, "invalid setting fallback");
+    }
+
+    private static void verifyFlight() {
+        FlightField field = new FlightField(241109L), same = new FlightField(241109L);
+        float[] position = new float[5], next = new float[5], other = new float[5];
+        for (int i = 0; i < FlightField.CAPACITY; i++) {
+            field.sample(i, 0, 1, position);
+            same.sample(i, 0, 1, other);
+            for (int k = 0; k < position.length; k++) check(position[k] == other[k], "stable seed");
+            field.sample(i, 4, 1, next);
+            check(Math.abs(position[0] - next[0]) + Math.abs(position[1] - next[1]) > .01f, "visible flight");
+            for (int t = 0; t < 86400; t += 113) {
+                field.sample(i, t, 1.55f, position);
+                check(position[0] >= 0 && position[0] <= 1 && position[1] >= 0 && position[1] <= 1, "flight bounds");
+                check(position[2] >= .16f && position[2] <= .96f, "depth bounds");
+                check(position[3] >= .059f && position[3] <= 1.001f, "glow bounds");
+            }
+            field.sample(i, 4, .55f, position);
+            field.sample(i, 4, 1.55f, next);
+            check(position[0] != next[0] || position[1] != next[1], "speed control");
+        }
     }
 
     private static void check(boolean result, String message) {
